@@ -31,6 +31,7 @@
     "yargs": "^18.1.0"
   },
   "devDependencies": {
+    "@substrate-system/redeye": "^0.1.12",
     "@substrate-system/tapzero": "^0.10.16",
     "@types/node": "^26.4.1",
     "esbuild": "^0.28.2",
@@ -42,4 +43,3 @@
   "license": "SEE LICENSE IN LICENSE",
   "author": "nichoth"
 }
-

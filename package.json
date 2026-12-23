@@ -2,7 +2,10 @@
   "name": "@substrate-system/proptest",
   "version": "0.0.0",
   "type": "module",
-  "description": "Triage and fix property tests",
+  "bin": {
+    "proptest": "./dist/cli.js"
+  },
+  "description": "Set up agent-driven property testing",
   "files": [
     "dist/**",
     "!dist/test"
@@ -12,22 +15,24 @@
   },
   "scripts": {
     "lint": "eslint \"./**/*.{ts,js}\"",
-    "start": "npm run build && node dist/index.js",
-    "build": "mkdir -p ./dist && rm -rf ./dist/* && npm run build-esm && npm run copy",
-    "build-esm": "esbuild src/index.ts --bundle --format=esm --platform=node --packages=external --metafile=dist/meta.json --keep-names --tsconfig=tsconfig.build.json --outfile=./dist/index.js --sourcemap && esbuild src/orchestrator.ts src/setup.ts src/resolve.ts src/worktree.ts src/progress.ts src/merge.ts src/display.ts src/testcmd.ts src/preflight.ts src/learnings.ts src/retry.ts src/rules.ts src/review.ts src/blockers.ts src/stats.ts src/graph.ts src/config.ts src/tiiny.ts src/localfiles.ts --format=esm --keep-names --tsconfig=tsconfig.build.json --outdir=./dist --sourcemap && tsc --emitDeclarationOnly --project tsconfig.build.json",
-    "copy": "mkdir -p ./dist/skills ./dist/docs-templates && cp -r ./src/skills/* ./dist/skills && cp -r ./src/docs-templates/* ./dist/docs-templates",
-    "clone-skills": "bash scripts/clone-skills.sh",
+    "start": "npm run build && node dist/cli.js",
+    "build": "mkdir -p ./dist && rm -rf ./dist/* && npm run build-cli && npm run build-docs && npm run build-skills",
+    "build-cli": "esbuild src/cli.ts --bundle --format=esm --platform=node --packages=external --keep-names --tsconfig=tsconfig.build.json --outfile=./dist/cli.js --sourcemap && chmod +x ./dist/cli.js",
+    "build-docs": "cp -R ./src/docs-templates ./dist/docs-templates",
+    "build-skills": "cp -R ./src/skills ./dist/skills",
+    "check-pins": "node scripts/check-pins.ts",
+    "bump-pins": "node scripts/check-pins.ts --bump",
     "toc": "markdown-toc --maxdepth 5 -i README.md",
     "preversion": "npm run lint",
     "prepublishOnly": "npm run build",
     "prepack": "npm run build",
     "version": "npm run toc && git add README.md",
     "postversion": "git push --follow-tags && npm publish",
-    "demo": "npm run build && node test/demo-display.mjs",
     "test": "bash scripts/test.sh"
   },
   "dependencies": {
     "@inquirer/prompts": "^8.7.0",
+    "skills": "1.12.1",
     "yargs": "^18.1.0"
   },
   "devDependencies": {
@@ -38,8 +43,9 @@
     "eslint": "^10.9.1",
     "markdown-toc": "^1.2.0",
     "newneostandard": "^0.14.3",
-    "typescript-eslint": "^8.68.0"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
   },
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "author": "nichoth"
 }

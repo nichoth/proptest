@@ -1,0 +1,13 @@
+{
+  "repo": "inanna-malick/agent-skills",
+  "sha": "e148f75e91f240f6715d96e8994288c736eb4e8f",
+  "path": "skills/proptest-campaign",
+  "files": {
+    "agents/openai.yaml": "30e3d67d39748b8c41a135705dce192f4258de15ca1217d4ab1e2045064fe436",
+    "references/contract-recon.md": "01c839a208df8b830b1730194c68be8c42ac85754d6b66b9e18bb6a93c1d9f5c",
+    "references/methods.md": "57edbaa88070c0ba04f085c382c58bace8402ac5829bff8b612f6b88157e0449",
+    "references/repo-archaeology.md": "a1b39369f174ab9a47545021989f0a22029d6961790ad702ce2c9c0354a14915",
+    "references/security-surfaces.md": "6a5c5dfe9b6a82af4f7321e613b890098ddcc2779a9f127b47a9f9d62f7a4b69",
+    "SKILL.md": "ecdba33a3f0017634050f1c2dd331ac15d0e0c56a7039fc6c6364e71fe1bd72e"
+  }
+}

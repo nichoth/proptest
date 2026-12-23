@@ -1,18 +1,16 @@
 {
   "name": "@substrate-system/proptest",
   "version": "0.0.0",
-  "type": "module",
-  "bin": {
-    "proptest": "./dist/cli.js"
-  },
   "description": "Set up agent-driven property testing",
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "proptest": "dist/cli.js"
+  },
   "files": [
     "dist/**",
     "!dist/test"
   ],
-  "engines": {
-    "node": ">=24"
-  },
   "scripts": {
     "lint": "eslint \"./**/*.{ts,js}\"",
     "start": "npm run build && node dist/cli.js",
@@ -45,6 +43,28 @@
     "newneostandard": "^0.14.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "keywords": [
+    "property",
+    "test",
+    "proptest",
+    "skill",
+    "agent"
+  ],
+  "homepage": "https://github.com/nichoth/proptest#readme",
+  "bugs": {
+    "url": "https://github.com/nichoth/proptest/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nichoth/proptest.git"
   },
   "license": "MIT",
   "author": "nichoth"

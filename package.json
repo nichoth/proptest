@@ -1,6 +1,6 @@
 {
   "name": "@substrate-system/proptest",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Set up agent-driven property testing",
   "type": "module",
   "main": "dist/cli.js",

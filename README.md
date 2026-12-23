@@ -10,23 +10,20 @@ Command line tool that sets up agent-driven
 - [Install](#install)
   * [Setup](#setup)
   * [Requirements](#requirements)
-  * [What are we installing?](#what-are-we-installing)
   * [`proptest-campaign` skill](#proptest-campaign-skill)
-    + [Fork](#fork)
-  * [What `init` changes in your project](#what-init-changes-in-your-project)
+  * [`proptest-campaign` Fork](#proptest-campaign-fork)
   * [Commit the skills](#commit-the-skills)
-- [Examples](#examples)
-  * [Create Property Catalog with `antithesis`](#create-property-catalog-with-antithesis)
-    + [1. Define Your Property Catalog](#1-define-your-property-catalog)
-    + [2. Convert Properties to Tests](#2-convert-properties-to-tests)
-    + [3. Fix](#3-fix)
-  * [`inanna-malick/agent-skills`](#inanna-malickagent-skills)
-    + [`proptest-campaign`](#proptest-campaign)
-      - [Example Prompt](#example-prompt)
-      - [`proptest-campaign` Full Workflow](#proptest-campaign-full-workflow)
-      - [What a run leaves behind](#what-a-run-leaves-behind)
-      - [Where the properties come from](#where-the-properties-come-from)
-    + [`proptest-praxis`](#proptest-praxis)
+- [Example with Antithesis](#example-with-antithesis)
+  * [1. Define Your Property Catalog](#1-define-your-property-catalog)
+  * [2. Convert Properties to Tests](#2-convert-properties-to-tests)
+  * [3. Fix](#3-fix)
+- [Example with [`inanna-malick/agent-skills`](https://github.com/inanna-malick/agent-skills/tree/main/skills)](#example-with-inanna-malickagent-skillshttpsgithubcominanna-malickagent-skillstreemainskills)
+  * [`proptest-campaign`](#proptest-campaign)
+  * [Example Prompt](#example-prompt)
+  * [`proptest-campaign` Full Workflow](#proptest-campaign-full-workflow)
+  * [What a run leaves behind](#what-a-run-leaves-behind)
+  * [Where the properties come from](#where-the-properties-come-from)
+  * [`proptest-praxis`](#proptest-praxis)
 - [Flags](#flags)
   * [Run without prompts](#run-without-prompts)
 - [Run it again](#run-it-again)
@@ -55,39 +52,11 @@ npx proptest init
 
 This will install skills and setup the conventions for issue tracking.
 
-The `init` command asks which skill packs you want, whether to link the skills
-for Claude Code, and which issue tracker to use. Then it prints its plan and
-asks whether to go ahead. The options:
-
-- **Install everything** installs skills and npm packages, and writes files.
-- **Skills only** installs skills and writes files. It prints the npm
-  commands instead of running them. bombadil does not work without its npm
-  package, so it is skipped unless your `package.json` already lists it.
-- **Cancel** changes nothing.
-
-### Requirements
-
-- Node 24 or later.
-- For [bombadil](https://github.com/antithesishq/bombadil):
-  - Linux (x64 or arm64) or macOS on Apple silicon (arm64). On other
-    platforms `bombadil` is disabled.
-  - A `package.json` in your project.
-  - A Chrome-family browser, such as Chrome or Chromium. `init` warns you
-    if it finds none, but does not install one.
-  - With Yarn 2 or later, `nodeLinker: node-modules` in `.yarnrc.yml`.
-    bombadil 0.9.0 does not run under its Plug'n'Play.
-
-The hegel npm package has builds for Linux and Windows (x64 and arm64) and
-for macOS on Apple silicon.
-
-
-### What are we installing?
-
 Skills are specific SHAs via Github (this repo pins an exact hash/version).
 
-* `proptest-campaign` skill is forked from the source in `/inanna-malick`.
-  See [`proptest-campaign` section](#proptest-campaign).
-* [inanna-malick/agent-skills](https://github.com/inanna-malick/agent-skills),
+* `proptest-campaign` skill is forked from the source in
+  `github.com/inanna-malick`.
+  (See [`proptest-campaign` section](#proptest-campaign)).
 * [hegeldev/hegel-skill](https://github.com/hegeldev/hegel-skill), and
 * [antithesishq/antithesis-skills](https://github.com/antithesishq/antithesis-skills).
 
@@ -98,28 +67,12 @@ Skills are specific SHAs via Github (this repo pins an exact hash/version).
 | Antithesis | hegel | `hegel` | `hegel`, `hegel-review`, `antithesis-research` | `@hegeldev/hegel` |
 | Antithesis | bombadil | `bombadil` | `antithesis-research`, and those that the `bombadil` binary installs | `@antithesishq/bombadil` |
 
-The `proptest-campaign` option includes `proptest-praxis`.
+>
+> [!NOTE]
+> The `proptest-campaign` option includes `proptest-praxis`.
+>
 
-
-### `proptest-campaign` skill
-
-The `proptest-campaign` skill is a fork of
-[the skill of the same name](https://github.com/inanna-malick/agent-skills/tree/main/skills/proptest-campaign)
-in `inanna-malick/agent-skills`, by Inanna Malick.
-
-
-#### Fork
-
-The strategy for finding bugs is the same.
-
-The difference is that the forked version works in **git worktrees**,
-in a folder beside your root checkout. It keeps the property
-suites in the repo.
-
-When complete, it **merges verified work into the base branch**.
-
-
-### What `init` changes in your project
+**Changes**:
 
 - `.agents/skills/` holds the installed skills.
 - `.claude/skills/` -- add links to Claude Code, if applicable.
@@ -140,6 +93,39 @@ labels in your GitHub repo. This needs the `gh` CLI, logged in. Otherwise `init`
 prints the commands for you to run.
 
 
+### Requirements
+
+- Node 24 or later.
+- For [bombadil](https://github.com/antithesishq/bombadil):
+  - Linux (x64 or arm64) or macOS on Apple silicon (arm64). On other
+    platforms `bombadil` is disabled.
+  - A `package.json` in your project.
+  - A Chrome-family browser, such as Chrome or Chromium. `init` warns you
+    if it finds none, but does not install one.
+  - With Yarn 2 or later, `nodeLinker: node-modules` in `.yarnrc.yml`.
+    bombadil 0.9.0 does not run under its Plug'n'Play.
+
+The hegel npm package has builds for Linux and Windows (x64 and arm64) and
+for macOS on Apple silicon.
+
+
+### `proptest-campaign` skill
+
+The `proptest-campaign` skill is a fork of
+[the skill of the same name](https://github.com/inanna-malick/agent-skills/tree/main/skills/proptest-campaign)
+in `inanna-malick/agent-skills`, by Inanna Malick.
+
+
+### `proptest-campaign` Fork
+
+The strategy for finding bugs is the same.
+
+The difference is that the forked version works in **git worktrees**,
+in a folder beside your root checkout. It keeps the property
+suites in the repo.
+
+When complete, it **merges verified work into the base branch**.
+
 ### Commit the skills
 
 Commit `skills-lock.json` along with the skill folders, `.agents/skills/`
@@ -156,11 +142,9 @@ and `.claude/skills/`. That way **everyone on the project has the same skills**.
 
 ---
 
-## Examples
+## Example with Antithesis
 
-### Create Property Catalog with `antithesis`
-
-#### 1. Define Your Property Catalog
+### 1. Define Your Property Catalog
 
 Use `antithesis` research skill. Prompt your agent to use `antithesis-research`
 to create a property catalog:
@@ -172,7 +156,7 @@ only create properties.
 ```
 
 
-#### 2. Convert Properties to Tests
+### 2. Convert Properties to Tests
 
 After creating the property catalog,
 
@@ -199,7 +183,7 @@ ALSO IMPORTANT: You may use web search tools if need be,
 but generally restrict your outbound network connectivity.
 ```
 
-#### 3. Fix
+### 3. Fix
 
 ```md
 Fix the faults I approved in `.scratch/faults/_index.md`, one at a time.
@@ -227,11 +211,11 @@ When done, write a summary in local file `.scratch/faults/_status.md`.
 
 ---
 
-### [`inanna-malick/agent-skills`](https://github.com/inanna-malick/agent-skills/tree/main/skills)
+## Example with [`inanna-malick/agent-skills`](https://github.com/inanna-malick/agent-skills/tree/main/skills)
 
 The inanna-malick skills go straight from code to tests.
 
-#### `proptest-campaign`
+### `proptest-campaign`
 
 The user supplies targets. The coordinator agent will pause to ask 2 to 4
 questions about scope: which modules, what callers have to
@@ -243,7 +227,7 @@ Start with a clean working tree. The property suites are always kept: the
 campaign commits them to the base branch.
 
 
-##### Example Prompt
+### Example Prompt
 
 ```md
 Use the /proptest-campaign skill on this repo.
@@ -277,7 +261,7 @@ Start with these areas, then look further yourself:
 ```
 
 
-##### `proptest-campaign` Full Workflow
+### `proptest-campaign` Full Workflow
 
 1. **Setup**. Start with `/proptest-campaign` in your harness.
    The coordinator checks that the working tree is clean and settles
@@ -322,27 +306,29 @@ Start with these areas, then look further yourself:
    coordinator commits it, unless git ignores `.scratch/`, and removes the
    worktrees and branches that were merged.
 
-##### What a run leaves behind
+### What a run leaves behind
 
-- **The base branch**, with the property suites, the fixes and their regression
-  tests. The campaign never pushes, and never merges into your default branch.
-  If the base branch is `proptest--campaign`, review it and then merge it:
+The **base branch** is left with the property suites, the fixes and their
+regression tests. The campaign never pushes, and never merges into your default
+branch. If the base branch is `proptest--campaign`, review it and
+then merge it:
 
 ```sh
 git switch main
 git merge proptest--campaign
 ```
 
-  Merge or delete it before you start another campaign from the default branch.
-- **The summary**, `.scratch/proptest-campaign-<id>/summary.md`. It lists the
-  tests, the fixes and a checklist of what is left to do. The reports are in
-  `reports/` beside it.
-- **The campaign folder**, `<repo>.campaign-<id>/`, beside your checkout. It
-  holds the working notes and any findings that need private handling.
-- **Unmerged branches**, each with its worktree in the campaign folder. The
-  summary lists them.
+Merge or delete it before you start another campaign from the default branch.
 
-##### Where the properties come from
+- **The summary** is a file at `.scratch/proptest-campaign-<id>/summary.md`.
+  It lists the tests, the fixes and a checklist of what is left to do.
+  The reports are in `reports/` beside it.
+- **The campaign folder** is at `<repo>.campaign-<id>/`, beside your checkout.
+  It holds the working notes and any findings that need private handling.
+- **Unmerged branches** -- each with its worktree, is in the campaign folder.
+  The summary lists them.
+
+### Where the properties come from
 
 1. A contract scout reads the README, API docs, examples, CI config and lint
    baselines, and writes `state/recon.md`, with every claim tagged by its
@@ -356,7 +342,7 @@ git merge proptest--campaign
    and derives the properties itself.
 
 
-#### `proptest-praxis`
+### `proptest-praxis`
 
 How the `proptest-praxis` skill derives properties:
 
@@ -452,7 +438,7 @@ also need `--force` to change to a different tracker, because the existing
 ## Pinned sources
 
 The packs and the commit pinned for each source are in `src/manifest.ts`.
-Two scripts keep them in step with upstream. Both need git and the network.
+Two scripts keep them in step with upstream.
 
 ```sh
 npm run check-pins
